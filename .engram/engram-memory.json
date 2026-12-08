@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
-  "exported_at": "2026-12-08 04:32:21.509671500",
+  "exported_at": "2026-12-08 04:36:00.459525100",
   "sessions": [
     {
       "id": "manual-save",
@@ -686,6 +686,24 @@
       "last_seen_at": "2026-12-06 05:30:32",
       "created_at": "2026-12-06 05:30:32",
       "updated_at": "2026-12-06 05:30:32",
+      "pinned": false
+    },
+    {
+      "id": 129,
+      "sync_id": "obs-8282b6f79a66201a",
+      "session_id": "manual-save-proyectos-webs",
+      "type": "architecture",
+      "title": "Portabilidad PROYECTOS-WEBS y flujo multi-PC con GitHub + Engram",
+      "content": "**What**: Configured PROYECTOS-WEBS as a private GitHub repo (https://github.com/marcoslasaye/PROYECTOS-WEB) with a whitelist .gitignore (/*/, !/.atl/, !/.engram/), updated backup-kit.ps1 with -SyncOnly (exports directly to .engram/engram-memory.json), ZipFile::CreateFromDirectory (preserves hidden .git/.engram/.env), $PSScriptRoot portability, and Antigravity MCP backup (~\\.gemini\\antigravity\\mcp), and documented manual vs agent workflows in PASOS-MANUALES.md and MIGRAR-A-OTRO-PC.md.\n**Why**: Enable seamless multi-PC portability (including borrowed/shared PCs) without losing .git folders, Antigravity MCPs (google-analytics, google-search-console, context7, engram, StitchMCP), or relying on Google Drive/USB for daily memory sync.\n**Where**: PROYECTOS-WEBS/.gitignore, PROYECTOS-WEBS/backup-kit.ps1, PROYECTOS-WEBS/PASOS-MANUALES.md, PROYECTOS-WEBS/MIGRAR-A-OTRO-PC.md, PROYECTOS-WEBS/.engram/engram-memory.json.\n**Learned**: PowerShell 5.1 Compress-Archive with * skips hidden folders (.git, .engram); use [System.IO.Compression.ZipFile]::CreateFromDirectory instead. Daily workflow: start with git pull (root + subproject) + engram import .engram/engram-memory.json; finish with mem_session_summary + backup-kit.ps1 -SyncOnly + git push (use wip/sesion branch and close logins on borrowed PCs).",
+      "project": "proyectos-webs",
+      "scope": "project",
+      "topic_key": "proyectos-webs/portabilidad-y-flujo-multi-pc",
+      "revision_count": 1,
+      "duplicate_count": 1,
+      "last_seen_at": "2026-12-08 04:35:44",
+      "review_after": "2027-12-08 04:35:44",
+      "created_at": "2026-12-08 04:35:44",
+      "updated_at": "2026-12-08 04:35:44",
       "pinned": false
     }
   ],
@@ -1625,6 +1643,33 @@
       "judgment_status": "pending",
       "created_at": "2026-12-06 05:22:42",
       "updated_at": "2026-12-06 05:22:42"
+    },
+    {
+      "sync_id": "rel-96a532d898467268",
+      "source_id": "obs-8282b6f79a66201a",
+      "target_id": "obs-6b0d12db103f7194",
+      "relation": "pending",
+      "judgment_status": "pending",
+      "created_at": "2026-12-08 04:35:44",
+      "updated_at": "2026-12-08 04:35:44"
+    },
+    {
+      "sync_id": "rel-c27578bc781e12c0",
+      "source_id": "obs-8282b6f79a66201a",
+      "target_id": "obs-d598ba8f1414d8d6",
+      "relation": "pending",
+      "judgment_status": "pending",
+      "created_at": "2026-12-08 04:35:44",
+      "updated_at": "2026-12-08 04:35:44"
+    },
+    {
+      "sync_id": "rel-f50c22576f22dd3a",
+      "source_id": "obs-8282b6f79a66201a",
+      "target_id": "obs-de45f2411140ae96",
+      "relation": "pending",
+      "judgment_status": "pending",
+      "created_at": "2026-12-08 04:35:44",
+      "updated_at": "2026-12-08 04:35:44"
     }
   ]
 }
