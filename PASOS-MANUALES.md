@@ -63,3 +63,23 @@ El repo local ya está inicializado con `.gitignore` seguro (ignora automáticam
 2. **En la otra PC:** pedirle al agente que entre a `PROYECTOS-WEBS`, ejecute `git clone <url-del-repo>` + `npm install`, e importe `engram-memory.json`.
    *(Gracias al `.gitignore` de `PROYECTOS-WEBS`, la raíz ignora automáticamente el proyecto nuevo sin que tengas que tocar nada).*
 3. **Archivos `.env`:** si el proyecto usa `.env`, cópialo manualmente la primera vez (o cuando agregues claves nuevas), porque por seguridad no se sube a GitHub.
+
+---
+
+## 5. Si trabajas desde una PC prestada / de otra persona
+
+### Qué haces TÚ manualmente
+1. **Usar tu propio usuario de Windows** (si te dejan crearlo) para no mezclar tus configs/credenciales con las del dueño.
+2. **Logins temporales:** iniciar sesión en GitHub y Google/Antigravity solo mientras trabajas.
+3. **Al terminar (seguridad):**
+   - Subir tu `engram-memory.json` (o kit) a Drive/USB.
+   - **Cerrar sesión** de GitHub, Google/Antigravity y navegador si la PC no es de confianza.
+   - Si copiaste archivos `.env` con claves privadas, **borrarlos** (o borrar tu carpeta temporal) al irte si compartes usuario.
+
+### Qué le pides al AGENTE IA
+1. **Al empezar:**
+   > *"Haz `git pull` en `PROYECTOS-WEBS` y en `<proyecto>`, importa `engram-memory.json` desde `<ruta>`, y si vamos a dejar cambios a medias crea una rama `wip/sesion` para no tocar `main`."*
+2. **Al terminar:**
+   > *"Guarda un resumen de sesión en Engram, haz commit/push a la rama actual y ejecuta `backup-kit.ps1 -NoWorkspace`."*
+
+*(Después, ya en tu PC principal, revisas la rama `wip/sesion` y la integras a `main`).*
