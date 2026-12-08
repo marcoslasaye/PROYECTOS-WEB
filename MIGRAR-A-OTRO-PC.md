@@ -143,30 +143,22 @@ y volvé a importar el `engram-memory.json` resultante (el import agrega, no pis
 
 ## Sincronización diaria entre 2 o más PCs (continuar en el último checkpoint)
 
-Una vez que todas tus PCs tienen la instalación inicial hecha, no hace falta volver a mover `PROYECTOS-WEBS.zip` cada vez.
+Una vez que tus PCs tienen la instalación inicial hecha, **no hace falta usar Drive/USB ni mover `PROYECTOS-WEBS.zip` cada vez**: la memoria viaja dentro de `.engram\engram-memory.json` en tu repo privado `PROYECTOS-WEB`.
 
 ### Al terminar en la PC actual
-1. **Sube tu código a Git:**
+1. **Guarda el checkpoint en Engram:** pídele al agente que guarde un resumen de sesión (`mem_session_summary`) con lo hecho, archivos clave y el siguiente paso.
+2. **Exporta la memoria al repo:**
    ```powershell
-   git add .
-   git commit -m "wip: checkpoint"
-   git push
+   powershell -ExecutionPolicy Bypass -File .\backup-kit.ps1 -SyncOnly
    ```
-2. **Guarda el checkpoint en Engram:** pídele al agente que guarde un resumen de sesión (`mem_session_summary`) con lo hecho, archivos clave y el siguiente paso.
-3. **Exporta solo memoria y configs:**
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\backup-kit.ps1 -NoWorkspace
-   ```
-   Sube `engram-memory.json` (y `gemini\` / `opencode-config\` si cambiaste skills o MCPs) a Drive/nube.
+3. **Sube código y memoria a GitHub:** haz `git add .` → `git commit -m "wip: checkpoint"` → `git push` tanto en el proyecto que tocaste como en la raíz `PROYECTOS-WEBS`.
+   *(Solo si añadiste skills o MCPs globales nuevos en `gemini\` u `opencode-config\`, corre `backup-kit.ps1 -NoWorkspace` y pasa esas carpetas por Drive/USB).*
 
 ### Al retomar en otra PC (PC B, PC C, etc.)
-1. **Baja el código:**
-   ```powershell
-   git pull
-   ```
+1. **Baja los cambios** (`git pull`) tanto en `PROYECTOS-WEBS` como en el proyecto.
 2. **Importa la memoria nueva** (solo agrega lo nuevo, no borra lo existente):
    ```powershell
-   engram import "<ruta>\engram-memory.json"
+   engram import ".engram\engram-memory.json"
    ```
 3. **Retoma en el mismo punto:** abre el proyecto y dile al agente:
    > *"Revisa el contexto y el último resumen de sesión en Engram para `<nombre-del-proyecto>` y continuemos desde ahí."*

@@ -4,16 +4,19 @@
   Por defecto exporta SOLO el bucket unificado (proyectos-webs) = setup limpio.
   -IncludeLegacy : exporta TODOS los buckets (copia idéntica de todo el historial viejo).
   -NoWorkspace   : omite el zip grande del workspace (solo memoria + configs).
+  -SyncOnly      : solo actualiza .engram\engram-memory.json para sincronizar por Git (sin crear kit en Escritorio).
 
   Uso:
     powershell -ExecutionPolicy Bypass -File .\backup-kit.ps1
     powershell -ExecutionPolicy Bypass -File .\backup-kit.ps1 -IncludeLegacy
     powershell -ExecutionPolicy Bypass -File .\backup-kit.ps1 -NoWorkspace
+    powershell -ExecutionPolicy Bypass -File .\backup-kit.ps1 -SyncOnly
 #>
 param(
   [string]$OutDir  = (Join-Path $env:USERPROFILE 'Desktop\PROYECTOS-WEBS-MIGRACION'),
   [switch]$IncludeLegacy,
-  [switch]$NoWorkspace
+  [switch]$NoWorkspace,
+  [switch]$SyncOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -31,19 +34,26 @@ if (-not (Test-Path $engram)) {
 $ocConfig = Join-Path $env:USERPROFILE '.config\opencode'
 $gemini   = Join-Path $env:USERPROFILE '.gemini'
 
+# --- 1) Memoria (Engram) ---
+$repoMemFile = Join-Path $root '.engram\engram-memory.json'
+New-Item -ItemType Directory -Force (Split-Path $repoMemFile -Parent) | Out-Null
+Write-Host "[1/4] Exportando memoria a .engram\engram-memory.json..." -ForegroundColor Yellow
+if ($IncludeLegacy) {
+  & $engram export $repoMemFile --all
+} else {
+  & $engram export $repoMemFile --project proyectos-webs
+}
+
+if ($SyncOnly) {
+  Write-Host "== Memoria lista para git push ($repoMemFile) ==" -ForegroundColor Green
+  return
+}
+
 $stamp = Get-Date -Format 'yyyy-MM-dd'
 $kit   = Join-Path $OutDir ("kit-$stamp")
 New-Item -ItemType Directory -Force $kit | Out-Null
 Write-Host "== Kit destino: $kit ==" -ForegroundColor Cyan
-
-# --- 1) Memoria (Engram) ---
-Write-Host "[1/4] Exportando memoria..." -ForegroundColor Yellow
-$memFile = Join-Path $kit 'engram-memory.json'
-if ($IncludeLegacy) {
-  & $engram export $memFile --all
-} else {
-  & $engram export $memFile --project proyectos-webs
-}
+Copy-Item $repoMemFile (Join-Path $kit 'engram-memory.json') -Force
 
 # --- 2) Workspace (sin node_modules ni build outputs) ---
 if (-not $NoWorkspace) {
