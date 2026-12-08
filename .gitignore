@@ -1,0 +1,9 @@
+# Ignorar todas las subcarpetas de proyectos (actuales y futuras)
+/*/
+
+# Permitir solo configuraciones globales del workspace
+!/.atl/
+!/.engram/
+
+# Temporales y logs
+*.log
