@@ -1,6 +1,6 @@
-# Migrar PROYECTOS-WEBS a otra PC (limpio y unificado)
+# Migrar PROYECTOS-WEBS a otra PC
 
-Guía para llevar **la memoria unificada + los proyectos + la config de los tools** de esta PC a una nueva, de forma limpia. La memoria viaja por **export/import portable** (no se copia la base SQLite ni se pelean locks).
+Guía para llevar **la memoria de Engram (el bucket raíz `proyectos-webs` + el bucket independiente de cada subproyecto) + los proyectos + la config de los tools** de esta PC a una nueva, de forma limpia. La memoria viaja por **export/import portable** (no se copia la base SQLite ni se pelean locks).
 
 ---
 
@@ -20,8 +20,8 @@ Guía para llevar **la memoria unificada + los proyectos + la config de los tool
 
 ## Decisión de alcance (elegir una)
 
-- **Limpio (recomendado):** en la PC nueva viaja **solo** el bucket unificado `proyectos-webs` (sdd-init de los 4 proyectos + decisiones esenciales + guías). Los buckets viejos (`portfolio`, `ngobril`, `desdebali.com`) **quedan en esta PC**.
-- **Idéntico:** viaja **todo** (incluye el historial pesado de los buckets viejos). Usar `-IncludeLegacy`.
+- **Completo (recomendado):** por defecto `backup-kit.ps1` exporta **todos los buckets** (`--all`): el bucket raíz `proyectos-webs` y el bucket independiente de cada subproyecto.
+- **Solo raíz:** si únicamente quieres exportar el bucket raíz `proyectos-webs`, usa `-RootOnly`.
 
 ---
 

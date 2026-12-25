@@ -6,25 +6,23 @@
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $proj = Join-Path $root $Name
-$rootConfig = Join-Path $root ".engram\config.json"
-
-if (-not (Test-Path $rootConfig)) {
-    throw "No se encontró $rootConfig"
-}
-
+$subproject = $Name.ToLower() -replace '\s+', '-'
 New-Item -ItemType Directory -Force "$proj\.engram" | Out-Null
-Copy-Item $rootConfig "$proj\.engram\config.json" -Force
+@"
+{
+  "project_name": "$subproject"
+}
+"@ | Set-Content -Path "$proj\.engram\config.json" -Encoding UTF8
 
 $rulesDir = Join-Path $proj ".agents\rules"
 New-Item -ItemType Directory -Force $rulesDir | Out-Null
-$subproject = $Name.ToLower() -replace '\s+', '-'
 @"
 # Engram Subproject Context
 
-Este workspace corresponde al subproyecto **$subproject** dentro del bucket unificado de Engram ``proyectos-webs``.
+Este workspace corresponde al proyecto independiente **$subproject** en Engram.
 
 Al iniciar o retomar contexto:
-- Filtra siempre ``mem_search(project: "proyectos-webs", query: "$subproject")``.
+- Usa ``project: "$subproject"`` en todas las llamadas a Engram (``mem_context``, ``mem_search``, ``mem_save``, ``mem_session_summary``).
 - Lee ``sdd-init/$subproject`` y ``sdd/$subproject/*`` con ``mem_get_observation`` cuando necesites estado SDD.
 "@ | Set-Content -Path (Join-Path $rulesDir "engram-subproject.md") -Encoding UTF8
 

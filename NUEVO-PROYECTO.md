@@ -1,16 +1,16 @@
-# Cómo iniciar un proyecto nuevo (memoria unificada + SDD)
+# Cómo iniciar un proyecto nuevo (bucket propio + SDD)
 
-Guía para arrancar cualquier proyecto dentro de `PROYECTOS-WEBS` de forma que **OpenCode y Antigravity escriban y lean en el mismo bucket de Engram** (`PROYECTOS-WEBS`), sin repetir el problema de memorias partidas, y con SDD listo desde el día uno.
+Guía para arrancar cualquier proyecto dentro de `PROYECTOS-WEBS` de forma que **OpenCode y Antigravity escriban y lean en el bucket propio de cada proyecto** (mientras la raíz `PROYECTOS-WEBS` conserva su propio bucket `proyectos-webs`), evitando mezclar contextos y con SDD listo desde el día uno.
 
 ---
 
 ## Regla de oro
 
-> Cada carpeta de proyecto dentro de `PROYECTOS-WEBS` debe tener `.engram/config.json` con:
+> Cada carpeta de proyecto dentro de `PROYECTOS-WEBS` debe tener su propio `.engram/config.json` con su nombre de proyecto:
 > ```json
-> { "project_name": "PROYECTOS-WEBS" }
+> { "project_name": "<nombre-del-proyecto>" }
 > ```
-> Ese archivo **gana** sobre el `git remote` y sobre el `cwd`. Si falta o dice otro nombre, la memoria se parte entre buckets (fue la causa del caso Kuka).
+> Ese archivo **gana** sobre el `git remote` y sobre el `cwd`. Si falta o dice otro nombre, la memoria se parte entre buckets o se mezcla con la raíz.
 
 ---
 
@@ -20,14 +20,11 @@ Guía para arrancar cualquier proyecto dentro de `PROYECTOS-WEBS` de forma que *
    ```powershell
    .\new-project.ps1 mi-proyecto
    ```
-   *(Esto crea la carpeta dentro de `PROYECTOS-WEBS`, copia `.engram/config.json` e inicializa `git init`.)*
+   *(Esto crea la carpeta dentro de `PROYECTOS-WEBS`, genera `.engram/config.json` con `mi-proyecto`, crea `.agents/rules/engram-subproject.md` e inicializa `git init`.)*
 
 2. **Inicializar el framework** dentro de la carpeta (`npm create ...`, `npx ...`, etc.).
 
-3. **Verificar que ninguna herramienta haya pisado `.engram/config.json`**; si creó uno propio con otro nombre, corregirlo copiando el del root:
-   ```powershell
-   Copy-Item "C:\Users\Marcos Lopez Sapitri\Documents\PROYECTOS-WEBS\.engram\config.json" "$proj\.engram\config.json" -Force
-   ```
+3. **Verificar que ninguna herramienta haya pisado `.engram/config.json`**; debe conservar `"project_name": "<nombre-del-proyecto>"`.
 
 4. **Versionar `.engram/config.json` en Git** (en tus repos personales no contiene secretos y garantiza que al clonar en otro PC ya venga configurado; si colaboras con terceros, añádelo a `.gitignore`).
 

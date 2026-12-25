@@ -1,8 +1,8 @@
 ﻿<#
   backup-kit.ps1 - Arma un kit portable para migrar PROYECTOS-WEBS a otra PC.
 
-  Por defecto exporta SOLO el bucket unificado (proyectos-webs) = setup limpio.
-  -IncludeLegacy : exporta TODOS los buckets (copia idéntica de todo el historial viejo).
+  Por defecto exporta todos los buckets (proyectos-webs + cada subproyecto independiente).
+  -RootOnly      : exporta SOLO el bucket raíz (proyectos-webs).
   -NoWorkspace   : omite el zip grande del workspace (solo memoria + configs).
   -SyncOnly      : solo actualiza .engram\engram-memory.json para sincronizar por Git (sin crear kit en Escritorio).
 
@@ -14,7 +14,7 @@
 #>
 param(
   [string]$OutDir  = (Join-Path $env:USERPROFILE 'Desktop\PROYECTOS-WEBS-MIGRACION'),
-  [switch]$IncludeLegacy,
+  [switch]$RootOnly,
   [switch]$NoWorkspace,
   [switch]$SyncOnly
 )
@@ -38,10 +38,10 @@ $gemini   = Join-Path $env:USERPROFILE '.gemini'
 $repoMemFile = Join-Path $root '.engram\engram-memory.json'
 New-Item -ItemType Directory -Force (Split-Path $repoMemFile -Parent) | Out-Null
 Write-Host "[1/4] Exportando memoria a .engram\engram-memory.json..." -ForegroundColor Yellow
-if ($IncludeLegacy) {
-  & $engram export $repoMemFile --all
-} else {
+if ($RootOnly) {
   & $engram export $repoMemFile --project proyectos-webs
+} else {
+  & $engram export $repoMemFile --all
 }
 
 if ($SyncOnly) {
