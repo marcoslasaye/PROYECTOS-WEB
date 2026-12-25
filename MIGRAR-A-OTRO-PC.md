@@ -74,7 +74,7 @@ cd C:\Users\<usuario>\Documents\PROYECTOS-WEBS\<proyecto>
 npm install   # solo en los que tienen package.json
 ```
 
-> Los `.engram/config.json` (`project_name = PROYECTOS-WEBS`) viajan **dentro** del zip, así que la unificación se restaura sola.
+> Los `.engram/config.json` (cada subproyecto con su propio bucket independiente) y `.engram/engram-memory.json` viajan **dentro** de cada repo/zip, así que el mapa de buckets se restaura solo.
 
 ### 4. Restaurar las configs de tools
 ```powershell
@@ -99,16 +99,16 @@ Iniciar sesión en Antigravity / Google (las credenciales no viajan, por segurid
 # La memoria está
 engram stats --all
 
-# Los sdd-init de los 4 proyectos siguen
-engram search sdd-init --project proyectos-webs --limit 20
+# Los buckets independientes están
+engram projects list
 
-# La config unificada está
+# La config por subproyecto está
 Get-ChildItem C:\Users\<usuario>\Documents\PROYECTOS-WEBS -Recurse -Filter config.json |
   Where-Object { $_.Directory.Name -eq '.engram' } |
   ForEach-Object { "$($_.Directory.Parent.Name) => $(Get-Content $_.FullName -Raw)" }
 ```
 
-Todo `.engram/config.json` debe decir `PROYECTOS-WEBS`.
+Cada carpeta debe apuntar a su bucket independiente (`PROYECTOS-WEBS`, `desdebali`, `fb-kintamani-bot`, `kuka-project`, `myportfolio`, `ngobrolyuk-schedule-alerter`).
 
 ---
 
@@ -120,8 +120,8 @@ Todo `.engram/config.json` debe decir `PROYECTOS-WEBS`.
 - [ ] `npm install` en cada proyecto con `package.json`
 - [ ] Configs `opencode` y `gemini` restauradas
 - [ ] Re-login Google/Antigravity
-- [ ] `.engram/config.json` = `PROYECTOS-WEBS` en todas las carpetas
-- [ ] `sdd-init` de los 4 proyectos visible en el bucket
+- [ ] `.engram/config.json` apunta al bucket independiente correspondiente en cada carpeta
+- [ ] Todos los buckets visibles en `engram projects list`
 
 ---
 
